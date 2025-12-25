@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plenitud en Cristo - Base de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #05162d; 
+            --white: #ffffff;
+            --light-gray: #b0b0b0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'BBH Bogle', sans-serif;
+            font-weight: bold;
+            font-size: 68px;
+            color: var(--white);
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 370px); /* Columnas fijas de 370px */
+            gap: 40px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            width: 370px;
+        }
+
+        /* Contenedor exacto para el Embed */
+        .embed-container {
+            width: 370px;
+            height: 210px;
+            background-color: transparent; /* Quitamos el fondo blanco */
+        }
+
+        .embed-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .title-p {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 20px;
+            color: var(--white);
+            margin: 15px 0 5px 0;
+            line-height: 1.2;
+        }
+
+        .link-estudio {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            color: var(--light-gray);
+            text-decoration: none;
+        }
+
+        /* Buscador */
+        .search-container {
+            margin-top: 60px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        #searchBar {
+            width: 100%;
+            padding: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        /* Paginación */
+        .pagination {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .pagination a {
+            font-family: 'Poppins', sans-serif;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        /* Responsive para tablets/celulares */
+        @media (max-width: 1150px) {
+            .video-grid { grid-template-columns: repeat(2, 370px); }
+        }
+        @media (max-width: 780px) {
+            .video-grid { grid-template-columns: repeat(1, 370px); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PLENITUD EN CRISTO - BASE DE DATOS</h1>
+<center>
+    <div class="video-grid">
+        <div class="card">
+            <div class="embed-container">
+                </div>
+            <p class="title-p">Título del Video</p>
+            <a href="#" class="link-estudio">Estudio</a>
+        </div>
+
+        <div class="card">
+            <div class="embed-container">
+                </div>
+            <p class="title-p">Título del Video</p>
+            <a href="#" class="link-estudio">Estudio</a>
+        </div>
+
+        <div class="card">
+            <div class="embed-container">
+                </div>
+            <p class="title-p">Título del Video</p>
+            <a href="#" class="link-estudio">Estudio</a>
+        </div>
+
+        <div class="card">
+            <div class="embed-container">
+                </div>
+            <p class="title-p">Título del Video</p>
+            <a href="#" class="link-estudio">Estudio</a>
+        </div>
+
+        <div class="card">
+            <div class="embed-container">
+                </div>
+            <p class="title-p">Título del Video</p>
+            <a href="#" class="link-estudio">Estudio</a>
+        </div>
+
+        <div class="card">
+            <div class="embed-container">
+                </div>
+            <p class="title-p">Título del Video</p>
+            <a href="#" class="link-estudio">Estudio</a>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchBar" placeholder="Buscar por título..." onkeyup="filterContent()">
+    </div>
+</center>
+    <div class="pagination">
+        <a href="#">&lt;</a>
+        <a href="#">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">5</a>
+        <span style="color:white">...</span>
+        <a href="#">10</a>
+        <a href="#">&gt;</a>
+    </div>
+
+    <script>
+        function filterContent() {
+            let input = document.getElementById('searchBar').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByClassName('title-p')[0].innerText.toLowerCase();
+                cards[i].style.display = title.includes(input) ? "" : "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
